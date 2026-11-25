@@ -18,12 +18,75 @@
 </head>
 <body>
     <h1>PULL THE HAIR</h1>
-    <p>Player 1</p>
-    <div>
+<div class="righttop-btns">
+    <button type="button" id="question-btn" class="righttop-btn">
+        <img src="images/questionbtn.svg" alt="rules button" width="40" height="40">
+    </button>
 
-        <p>strands</p>
+    <button type="button" id="scene-btn" class="righttop-btn">
+        <img src="images/changescenebtn.svg" alt="change background button" width="40" height="40">
+    </button>
+
+    <button type="button" id="soundOn" class="righttop-btn">
+        <img src="images/soundbtn.svg" alt="sound on button" width="40" height="40">
+    </button>
+
+    <button type="button" id="restart" class="righttop-btn">
+        <img src="images/restartbtn.svg" alt="restart game button" width="40" height="40">
+    </button>
+
+    <button type="button" id="exit-btn" class="righttop-btn">
+        <img src="images/exitbtn.svg" alt="exit the game button" width="40" height="40">
+    </button>
     </div>
     
-    <p>Player 2</p>
+    <main class="three-columns">
+        <section class="player1">
+            <p class="playertitle">Player 1</p>
+            <p><span id="score1">0</span> strands</p>
+            <div class="text-btn">
+                <button type="button" id="pull-btn1" class="share-btn">
+                    <img src="images/pullbtn.svg" alt="pull button for player 1" width="144" height="68">
+                </button>
+
+                <button type="button" id="pass-btn1" class="share-btn">
+                    <img src="images/passbtn.svg" alt="pass button for player 1" width="144" height="68">
+                </button>
+            </div>
+        </section>
+
+        <section class="share-btns">
+            <div class="hands">
+                <img src="images/lefthand0.svg" alt="left hand holding no hair" width="80" height="80">
+
+                <img src="images/righthand0.svg" alt="right hand holding no hair" width="80" height="80">
+            </div>
+
+            <!-- <button type="button" id="pull-btn" class="share-btn">
+                <img src="images/pullbtn.svg" alt="pull button" width="144" height="68">
+            </button>
+
+            <button type="button" id="pass-btn" class="share-btn">
+                <img src="images/passbtn.svg" alt="pass button" width="144" height="68">
+            </button> -->
+
+        </section>
+
+        <section class="player2">
+            <p class="playertitle">Player 2</p>
+            <p><span id="score2">0</span> strands</p>
+            <div class="text-btn">
+                <button type="button" id="pull-btn2" class="share-btn">
+                    <img src="images/pullbtn.svg" alt="pull button for player 2" width="144" height="68">
+                </button>
+
+                <button type="button" id="pass-btn2" class="share-btn">
+                    <img src="images/passbtn.svg" alt="pass button for player 2" width="144" height="68">
+                </button>
+            </div>
+        </section>
+   
+    </main>
+    
 </body>
 </html>
