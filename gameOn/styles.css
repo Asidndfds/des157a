@@ -5,7 +5,9 @@ h1, h2 {
     font-style: normal;
     font-variation-settings: "slnt" 0;
 }
-
+html, body {
+    overflow: hidden;
+}
 .righttop-btn {
     background: none;
     border: none;

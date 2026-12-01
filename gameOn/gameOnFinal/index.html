@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pull the Hair Game</title>
+
+    <!-- normalize -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css" rel="stylesheet">
+
+    <!-- google fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,100..900;1,100..900&family=Gluten:wght@100..900&display=swap" rel="stylesheet">
+
+    <!-- stylesheet -->
+     <link rel="stylesheet" href="styles.css">
+    
+    <script src="script.js" defer></script>
+
+</head>
+<body>
+    <h1>PULL THE HAIR</h1>
+<div class="righttop-btns">
+    <button type="button" id="question-btn" class="righttop-btn">
+        <img src="images/questionbtn.svg" alt="rules button" width="40" height="40">
+    </button>
+
+    <button type="button" id="scene-btn" class="righttop-btn">
+        <img src="images/changescenebtn.svg" alt="change background button" width="40" height="40">
+    </button>
+
+    <button type="button" id="soundOn" class="righttop-btn">
+        <img src="images/soundbtn.svg" alt="sound on button" width="40" height="40">
+    </button>
+
+    <button type="button" id="restart" class="righttop-btn">
+        <img src="images/restartbtn.svg" alt="restart game button" width="40" height="40">
+    </button>
+
+    <button type="button" id="exit-btn" class="righttop-btn">
+        <img src="images/exitbtn.svg" alt="exit the game button" width="40" height="40">
+    </button>
+    </div>
+    
+    <main class="three-columns">
+        <section class="player1">
+            <p class="playertitle">Player 1</p>
+            <p><span id="score1">0</span> strands</p>
+            <div class="text-btn">
+                <button type="button" id="pull-btn1" class="share-btn">
+                    <img src="images/pullbtn.svg" alt="pull button for player 1" width="144" height="68">
+                </button>
+
+                <button type="button" id="pass-btn1" class="share-btn">
+                    <img src="images/passbtn.svg" alt="pass button for player 1" width="144" height="68">
+                </button>
+            </div>
+        </section>
+
+        <section class="share-btns">
+            <div class="hands">
+                <img src="images/lefthand0.svg" alt="left hand holding no hair" id="lefthand" width="80" height="80">
+
+                <img src="images/righthand0.svg" alt="right hand holding no hair" id="righthand" width="80" height="80">
+            </div>
+
+        </section>
+
+        <section class="player2">
+            <p class="playertitle">Player 2</p>
+            <p><span id="score2">0</span> strands</p>
+            <div class="text-btn">
+                <button type="button" id="pull-btn2" class="share-btn">
+                    <img src="images/pullbtn.svg" alt="pull button for player 2" width="144" height="68">
+                </button>
+
+                <button type="button" id="pass-btn2" class="share-btn">
+                    <img src="images/passbtn.svg" alt="pass button for player 2" width="144" height="68">
+                </button>
+            </div>
+        </section>
+   
+    </main>
+    
+</body>
+</html>
