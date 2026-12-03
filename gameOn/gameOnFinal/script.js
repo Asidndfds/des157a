@@ -212,7 +212,7 @@
     });
 
     exitBtn.addEventListener('click', function(){
-        location.reload();
+        location.href = '../../index.html';
     });
     
     startGame();
