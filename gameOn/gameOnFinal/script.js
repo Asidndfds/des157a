@@ -59,7 +59,20 @@
 
     function changeScene(){
         const backgrounds = gameData.scenes[gameData.scene];
-        const background = backgrounds.find(bg => gameData.remaining >= parseInt(bg));
+        const lastIndex = backgrounds.length - 1;
+        let background;
+        if (gameData.remaining ===0){
+            background = backgrounds[lastIndex];
+        }else{
+            background = backgrounds[lastIndex -1];
+            for (let i = 0; i < lastIndex; i++){
+                if (gameData.remaining >= parseInt(backgrounds[i])){
+                    background = backgrounds[i];
+                    break;
+                }
+            }
+        }
+        
         document.body.style.backgroundImage = `url('images/${background}')`;
     }
 
