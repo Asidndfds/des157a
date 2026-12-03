@@ -21,103 +21,199 @@
     const restartBtn = document.querySelector('#restart-btn');
     const exitBtn = document.querySelector('#exit-btn');
 
+    const message = document.querySelector('#message');
+    const hands = document.querySelector('.hands');
+
+    const scores = [score1, score2];
+    const pullBtns = [pullBtn1, pullBtn2];
+    const passBtns = [passBtn1, passBtn2];
+
     const gameData = {
-        lefthand: ['lefthand0.svg', 'lefthand1.svg', 'lefthand2.svg', 
-            'lefthand3.svg', 'lefthand4.svg', 'lefthand5.svg'],
-        righthand: ['righthand0.svg', 'righthand1.svg', 'righthand2.svg', 
-            'righthand3.svg', 'righthand4.svg', 'righthand5.svg'],
         scenes: {
             bedscene: ['60+bedscene.png', '20+bedscene.png', '0bedscene.png'],
             deskscene: ['90+deskscene.png','60+deskscene.png', '30+deskscene.png','0deskscene.png'],
-            bathroomscene: ['150+bathroomscene.png', '90+bathroomscene.png', '60+bathroomscene.png', '0bathroomscene.png'],
+            bathroomscene: ['150+bathroomscene.png', '90+bathroomscene.png', '60+bathroomscene.png', '0bathroomscene.png']
         },
         results: {
             bedscene: ['bedplayer1.png', 'bedplayer2.png'],
             deskscene: ['deskplayer1.png', 'deskplayer2.png'],
-            bathroomscene: ['toiletplayer1.png', 'toiletplayer2.png'],
+            bathroomscene: ['toiletplayer1.png', 'toiletplayer2.png']
         },
-        rule: 'rule.png',
+        allhairs: {bedscene: 60, deskscene: 90, bathroomscene: 150},
+        sceneNames: ['bedscene', 'deskscene', 'bathroomscene'],
+        scene: 'deskscene',
         score: [0, 0],
-        pull1: 0,
-        pull2: 0,
+        remaining: 90,
         pullSum: 0,
         index: 0,
-        gameEnd: [60, 90, 150]
-};
+        soundOn: true,
+        gameEnd: false
+        };
 
-    startGame.addEventListener('click', function(){
-        gameData.index = Math.round(Math.random());
-        console.log(gameData.index);
-        gameControl.innerHTML = '<h2>The Game Has Started</h2>';
-        gameControl.innerHTML += '<button id="quit"> Wanna Quit? </button>';
+    const pluck = new Audio('sounds/pluck.mp3');
 
-        document.querySelector('#quit').addEventListener('click', function(){
-            location.reload();
-        });
-        //console.log('set up the turn');
-        setUpTurn();
-    });
+    function showHands(l, r){
+        leftHand.src = `images/lefthand${l}.svg`;
+        rightHand.src = `images/righthand${r}.svg`;
+    }
 
-    function setUpTurn(){
-        game.innerHTML = `<p>Roll the dice for ${gameData.players[gameData.index]}</p>`;
-        actionArea.innerHTML = '<button id="roll">Pull the hair</button>';
-        document.querySelector('#roll').addEventListener('click', function(){
+    function changeScene(){
+        const backgrounds = gameData.scenes[gameData.scene];
+        const background = backgrounds.find(bg => gameData.remaining >= parseInt(bg));
+        document.body.style.backgroundImage = `url('images/${background}')`;
+    }
 
-            //console.log('Pull hair');
-            throwDice();
-            
-        });
-    };
-
-    function throwDice(){
-        actionArea.innerHTML = '';
-        gameData.roll1 = Math.floor(Math.random()*6) + 1;
-        gameData.roll2 = Math.floor(Math.random()*6) + 1;
-        game.innerHTML = `<p>Roll the dice for the ${gameData.players[gameData.index]}</p>`;
-        game.innerHTML += `<img src="images/${gameData.dice[gameData.roll1-1]}"> <img src="images/${gameData.dice[gameData.roll2-1]}">`;
-        gameData.rollSum = gameData.roll1 + gameData.roll2;
-        //console.log(`${gameData.roll1}${gameData.roll2}`);
-        if(gameData.rollSum === 2){
-            game.innerHTML += '<p>Oh no, Snake eyes!</p>';
-            //termary operator changes players:
-            gameData.index ? (gameData.index = 0) : (gameData.index = 1);
-            //console.log('SNAKE EYES!');
-            setTimeout(setUpTurn, 2000);
-        } else if (gameData.roll1 === 1 || gameData.roll2 === 1){
-            //console.log('One of your two dice rolled a 1');
-            //termary operator changes players:
-            gameData.index ? (gameData.index = 0) : (gameData.index = 1);
-            game.innerHTML += `<p>Sorry, one of your rolls was a one, switching to player ${gameData.players[gameData.index]}</p>`;
-            setTimeout(setUpTurn, 2000);
+    function moveHands(){
+        if (gameData.gameEnd){
+            hands.classList.remove('to-player1');
+            hands.classList.remove('to-player2');
+        }else if (gameData.index === 0) {
+            hands.classList.add('to-player1');
+            hands.classList.remove('to-player2');
         } else {
-            //console.log('neither die was 1, game continues.');
-            gameData.score[gameData.index] = gameData.score[gameData.index] + gameData.rollSum;
-            
-            actionArea.innerHTML='<button id="rollagain">Roll again</button> or <button id="pass">Pass</button>';
-            document.querySelector('#rollagain').addEventListener('click', function(){
-                throwDice();
-            });
-            document.querySelector('#pass').addEventListener('click', function(){
-                gameData.index ? (gameData.index = 0) : (gameData.index = 1);
-                setUpTurn();
-            });
+            hands.classList.add('to-player2');
+            hands.classList.remove('to-player1');
         }
-        checkWinningCondition();
-    };
+    }
+
+    function activePlayerBtn(){
+        scores[0].textContent = gameData.score[0];
+        scores[1].textContent = gameData.score[1];
+        for (let i=0; i<2; i++){
+            const active = (i === gameData.index) && !gameData.gameEnd;
+            pullBtns[i].disabled = !active;
+            passBtns[i].disabled = !active;
+        }
+        moveHands();
+    }
+
+    function startGame(){
+        document.body.className = gameData.scene;
+        gameData.score = [0, 0];
+        gameData.remaining = gameData.allhairs[gameData.scene];
+        gameData.index = Math.round(Math.random());
+        gameData.gameEnd = false;
+        message.textContent = '';
+        showHands(0, 0);
+        changeScene();
+        activePlayerBtn();
+    }
+    
+    function switchTurn(){
+        gameData.index = 1 - gameData.index;
+    }
+
+    function pull(){
+        if (gameData.gameEnd) 
+            return;
+        if (gameData.soundOn) {
+            pluck.currentTime = 0;
+            pluck.play();
+        }
+
+        let left = Math.floor(Math.random()*6);
+        let right = Math.floor(Math.random()*6);
+        left = Math.min(left, gameData.remaining);
+        right = Math.min(right, gameData.remaining - left);
+        showHands(left, right);
+
+        const i = gameData.index;
+        gameData.score[i] += left + right;
+        gameData.remaining -= left + right;
+
+        let msg = '';
+        if (left === 0 && right === 0){
+            gameData.score[i] = 0;
+            msg = `Sorry, player ${i+1} pulled 0 hair and lost all their hair...`;
+            switchTurn();
+        } else if (left === 0 || right === 0){
+            msg = `0 hair in one hand. Switch to Player ${2-i}!`
+            switchTurn();
+        }
+        message.textContent = msg;
+
+        changeScene();
+        if (gameData.remaining === 0){
+            checkWinningCondition();
+        } else {
+            activePlayerBtn();
+        }
+    }
+
+    function pass(){
+        if (gameData.gameEnd)
+            return;
+        switchTurn();
+        message.textContent = '';
+        activePlayerBtn();
+    }
 
     function checkWinningCondition(){
-        if(gameData.score[gameData.index] > gameData.gameEnd){
-            score.innerHTML = `<h2>${gameData.players[gameData.index]} wins with ${gameData.score[gameData.index]} points!</h2>`;
-            actionArea.innerHTML = '';
-            document.querySelector('#quit').innerHTML = 'Start a New Game?';
-        }else {
-            //show the current score
-            showCurrentScore();
+        gameData.gameEnd = true;
+        const a = gameData.score[0];
+        const b = gameData.score[1];
+        const text = '<h2 class="gameover">Game over</h2>';
+        const restartText = "<p>Press the restart button to play again.</p>";
+        if (a === b){
+            message.innerHTML =`<p>A tie at ${a} strands!</p>` + text + restartText;
+        } else {
+            let winner;
+            if (a > b){
+                winner = 0;
+            } else {
+                winner = 1;
+            }
+            const img = gameData.results[gameData.scene][winner];
+            message.innerHTML = `<img src="images/${img}" alt="Player ${winner +1} result" width="300">` + text + restartText;
         }
+        activePlayerBtn();
     }
 
-    function showCurrentScore(){
-        score.innerHTML = `<p>The score is currently <strong>${gameData.players[0]}: ${gameData.score[0]}</strong> and <strong>${gameData.players[1]}: ${gameData.score[1]}</strong></p>`;
-    }
+//buttons
+    pullBtn1.addEventListener('click', pull);
+    pullBtn2.addEventListener('click', pull);
+    passBtn1.addEventListener('click', pass);
+    passBtn2.addEventListener('click', pass);
 
-}());
+    restartBtn.addEventListener('click', startGame);
+
+    sceneBtn.addEventListener('click', function(){
+        if (gameData.scene === 'bedscene'){
+            gameData.scene = 'deskscene';
+        } else if (gameData.scene === 'deskscene'){
+            gameData.scene = 'bathroomscene';
+        } else {
+            gameData.scene = 'bedscene';
+        }
+        startGame();
+    });
+
+    soundBtn.addEventListener('click', function(){
+        const soundImg = soundBtn.querySelector('img');
+        if (gameData.soundOn){
+            gameData.soundOn = false;
+            soundImg.src = 'images/nosoundbtn.svg';
+        } else {
+            gameData.soundOn = true;
+            soundImg.src = 'images/soundbtn.svg';
+        }
+    });
+
+    questionBtn.addEventListener('click', function(){
+    if (document.querySelector('#rule-overlay'))
+        return;
+    const overlay = document.createElement('div');
+    overlay.id = 'rule-overlay';
+        overlay.innerHTML = '<img src="images/rule.png" alt="game rule">';
+        overlay.addEventListener('click', function(){
+            overlay.remove()
+        });
+        document.body.appendChild(overlay);
+    });
+
+    exitBtn.addEventListener('click', function(){
+        location.reload();
+    });
+    
+    startGame();
+})();
