@@ -217,7 +217,7 @@
         return;
     const overlay = document.createElement('div');
     overlay.id = 'rule-overlay';
-        overlay.innerHTML = '<img src="images/rule.png" alt="game rule">';
+        overlay.innerHTML = '<img src="images/rules.png" alt="game rule">';
         overlay.addEventListener('click', function(){
             overlay.remove()
         });

@@ -36,8 +36,6 @@ body {
     padding-top: 10px;
     height: auto;
     margin: 0;
-    /* background-image: url('images/150+bathroomscene.png'); */
-    /* background-image: url('images/20+bedscene.png'); */
     background-image: url('images/30+deskscene.png');
     background-size: cover;
     background-position: center;
@@ -63,7 +61,6 @@ body.bathroomscene #message {
     width: 150px;
 }
 
-
 body p img {
     display: block;
     margin: 0 auto;
@@ -75,8 +72,8 @@ body p img {
     height: auto;
 }
 h1 {
-    font-size: 24pt;
-    color: #515151;
+    font-size: 28pt;
+    color: #3b3b3b;
     position: fixed;
     top: 42px;
     left: 40px;
@@ -99,7 +96,6 @@ p {
     justify-content: center;
     align-items: center;
     background-color: rgba(0,0,0,0.2);
-    /* z-index: 10; */
 }
 #rule-overlay img {
     max-width: 90vw;
